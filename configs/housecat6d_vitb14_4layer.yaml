@@ -1,0 +1,9 @@
+_base_: housecat6d.yaml
+loss:
+  relation_base_translation_aux: 1.0
+  relation_base_size_aux: 1.0
+pose_net:
+  pointnet2_skip_near_origin: false
+  rgb_layers: [5, 7, 9, 11]
+test_dataset:
+  sample_seed: 1

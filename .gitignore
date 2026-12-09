@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.DS_Store
+.venv/
+/data/
+/third_party/dinov2/
+/third_party/.dinov2.*/
+/checkpoints/
+/runs/
+/model/pointnet2/build/
+/model/pointnet2/dist/

@@ -1,0 +1,6 @@
+numpy==1.23.5
+opencv-python-headless==4.8.1.78
+Pillow
+PyYAML>=6
+tqdm>=4.64
+ninja

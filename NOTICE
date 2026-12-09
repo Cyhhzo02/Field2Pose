@@ -1,0 +1,12 @@
+Field2Pose incorporates code adapted from AG-Pose and retains its MIT license.
+The NOCS and HouseCat6D benchmark metrics follow the AG-Pose implementation.
+
+The PointNet++ extension retains the VoteNet MIT notice and its reference to
+the upstream Pointnet2_PyTorch implementation. The licenses are in licenses/.
+
+DINOv2 is obtained separately from the official source. The Field2Pose
+checkpoints include frozen DINOv2 parameters under Apache-2.0.
+
+Depth completion in utils/data_utils.py and utils/housecat6d_utils.py is
+adapted from IP-Basic (https://github.com/kujason/ip_basic). Its MIT
+license is included in licenses/IP-Basic.txt.

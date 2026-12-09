@@ -1,0 +1,42 @@
+_base_: base.yaml
+train_dataset:
+  dataset_name: camera_real
+  dataset_dir: data/real275
+  num_mini_batch_per_epoch: 4000
+  syn_bs: 30
+  real_bs: 10
+  syn_num_workers: 24
+  real_num_workers: 8
+scf_build:
+  points_per_category: 32768
+  points_per_instance: 128
+  syn_num_workers: 12
+  real_num_workers: 4
+test_dataset:
+  dataset_name: real
+  dataset_dir: data/real275
+pose_net:
+  pointnet2_skip_near_origin: false
+  semantic_prior:
+    path: assets/real275_scf.pth
+    point_pos_frame: camera_raw
+  SemanticPoseEstimator:
+    use_nocs_refined_feature: false
+  hybrid_nocs:
+    detach_nocs_for_pose: true
+    use_prior_coord_for_nocs: false
+    detach_prior_coord_for_pose: true
+optimizer:
+  lr: 0.0007
+lr_scheduler:
+  max_iters: 120000
+max_epoch: 30
+loss:
+  pose: 3.5
+  match: 0.25
+  pose_sym_ids: [0, 1, 3]
+  srel: 0.1
+  rot_extra: 0.75
+  relation_base_translation_aux: 1.0
+  relation_base_size_aux: 1.0
+deterministic_post_model_reseed: true

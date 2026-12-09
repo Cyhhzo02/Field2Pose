@@ -1,0 +1,35 @@
+_base_: base.yaml
+train_dataset:
+  dataset_name: housecat6d
+  dataset_dir: data/housecat6d
+  seq_length: -1
+  img_length: -1
+  batchsize: 32
+  num_workers: 24
+scf_build:
+  points_per_category: 12000
+  points_per_instance: 96
+  num_workers: 12
+test_dataset:
+  dataset_name: housecat6d
+  dataset_dir: data/housecat6d
+  split: test
+pose_net:
+  semantic_prior:
+    path: assets/housecat6d_scf.pth
+    point_pos_frame: centered_augmented
+  SemanticPoseEstimator:
+    use_nocs_refined_feature: true
+  hybrid_nocs:
+    detach_nocs_for_pose: false
+    use_prior_coord_for_nocs: true
+    detach_prior_coord_for_pose: false
+lr_scheduler:
+  max_iters: 100000
+max_epoch: 150
+loss:
+  pose_sym_ids: [1, 2, 7]
+  pose: 2.0
+  match: 0.0
+  relation_base_translation_aux: 0.0
+  relation_base_size_aux: 0.0

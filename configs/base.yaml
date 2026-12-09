@@ -1,0 +1,85 @@
+# Shared RGB-D and semantic canonical field settings.
+train_dataset:
+  image_size: 224
+  sample_num: 1024
+  outlier_th: 0.1
+  shuffle: true
+  drop_last: true
+  pin_memory: true
+test_dataset:
+  img_size: 224
+  sample_num: 1024
+  num_workers: 8
+pose_net:
+  rgb_layers: []
+  pointnet2_skip_near_origin: true
+  norm: true
+  semantic_prior:
+    sem_dim: 128
+    proj_dim: 256
+    cross_attn_layers: 4
+    cross_attn_heads: 4
+    cross_attn_ffn_dim: 512
+    point_self_attn: true
+    point_self_attn_heads: 4
+    point_self_attn_seed_num: 128
+    rho_bias_scale: 1.0
+  SemanticPoseEstimator:
+    dim: 256
+    sem_dim: 128
+    use_prior_coord: true
+    relation_knn: 16
+    relation_edge_dim: 256
+    relation_point_dim: 512
+    relation_feature_dim: 128
+    relation_nocs_grad_scale: 0.1
+    relation_prior_grad_scale: 0.25
+    relation_support_grad_scale: 0.1
+    relation_base_rotation_grad_scale: 0.0
+    relation_base_detach_nocs: true
+    relation_base_detach_prior: true
+    relation_point_support_floor: 0.1
+    relation_point_support_evidence_grad_scale: 0.0
+    relation_point_support_pose_grad_scale: 0.1
+    relation_keypoint_num: 24
+    relation_keypoint_assignment_power: 1.0
+    relation_keypoint_local_neighbors: 32
+    relation_keypoint_geometry_temperature: 1.0
+    relation_keypoint_rho_floor: 0.05
+    relation_geometric_scale_min: 0.004
+    relation_geometric_scale_max: 0.6
+    relation_geometric_weight_floor: 0.1
+    relation_geometric_direct_aspect_hidden_dim: 128
+    relation_geometric_direct_aspect_log_scale: 0.5
+    relation_final_pose_source: relation
+  hybrid_nocs:
+    detach_nocs_feature_for_pose: true
+    detach_prior_coord_for_nocs: true
+  NOCS_Predictor:
+    dim: 256
+    bins_num: 64
+    AttnLayer:
+      block_num: 2
+      d_model: 256
+      dim_ffn: 1024
+      num_head: 4
+      dropout: 0.0
+optimizer:
+  lr: 0.0005
+  weight_decay: 0
+lr_scheduler:
+  warmup_iters: 4000
+  warmup_factor: 0.001
+loss:
+  srel: 0.0
+  rot_extra: 0.0
+  sem: 2.5
+  nocs: 3.0
+  nocs_beta: 0.1
+  knn_k: 8
+  tau_knn: 0.03
+  relation_base_rotation_aux: 1.0
+  relation_point_support: 0.2
+  relation_point_support_balance: true
+  relation_point_support_label_smooth: 0.02
+rd_seed: 1

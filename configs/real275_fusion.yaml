@@ -1,0 +1,7 @@
+_base_: real275.yaml
+pose_net:
+  SemanticPoseEstimator:
+    use_prior_coord: false
+    relation_final_pose_source: learned_rotation_fusion
+    relation_rotation_fusion_min: 0.05
+    relation_rotation_fusion_max: 0.95
