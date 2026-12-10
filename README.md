@@ -1,6 +1,6 @@
 # Field2Pose
 
-**From Correspondence to Pose: Semantic Canonical Fields for Category-Level Object Pose Estimation**
+**[From Correspondence to Pose: Semantic Canonical Fields for Category-Level Object Pose Estimation](https://arxiv.org/abs/2612.14750)**
 
 AAAI 2027
 
