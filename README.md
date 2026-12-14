@@ -2,7 +2,7 @@
 
 **[From Correspondence to Pose: Semantic Canonical Fields for Category-Level Object Pose Estimation](https://arxiv.org/abs/2612.14750)**
 
-AAAI 2027
+AAAI 2027 · [Project Page](https://cyhhzo02.github.io/Field2Pose/) · [Interactive Demo](https://cyhhzo02.github.io/Field2Pose/#demo)
 
 Field2Pose estimates 6D object pose and size from a single RGB-D image using dense correspondences to a category-level semantic canonical field.
 
